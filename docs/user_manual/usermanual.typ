@@ -133,6 +133,17 @@ caches what it has drawn.
 ]
 
 #tak-slide[
+= Finding the CARTO maps
+
+#toolbox.side-by-side(columns: (5fr, 7fr))[
+  #image("68.png", width: 100%)
+][
+  In *Streaming Base Maps*, tap the category button and pick *Street*. The
+  CARTO rows are in that list, each with *needs your API key* under its name.
+]
+]
+
+#tak-slide[
 = Maps that need your own key
 
 A few map servers, CARTO's *Voyager*, *Positron* and *Dark Matter*, serve clean
