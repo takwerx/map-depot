@@ -11,7 +11,6 @@ import android.content.pm.PackageInfo;
 import android.os.Bundle;
 import android.preference.Preference;
 import android.preference.PreferenceManager;
-import android.text.InputType;
 import android.widget.EditText;
 import android.widget.Toast;
 
@@ -131,16 +130,13 @@ public class MapDepotPreferenceFragment extends PluginPreferenceFragment {
         final Activity host = getActivity();
         if (host == null)
             return;
-        final EditText box = new EditText(host);
-        box.setSingleLine(true);
-        box.setInputType(InputType.TYPE_CLASS_TEXT
-                | InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
-                | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
-        box.setText(BaseMapInstaller.keyFor(provider));
-        new AlertDialog.Builder(host)
+        final EditText box = KeyBox.make(host,
+                pluginContext.getString(R.string.key_hint, "CARTO"),
+                BaseMapInstaller.keyFor(provider));
+        final AlertDialog.Builder b = new AlertDialog.Builder(host)
                 .setTitle(pluginContext.getString(R.string.key_carto_title))
-                .setMessage(pluginContext.getString(R.string.key_carto_dialog))
-                .setView(box)
+                .setView(KeyBox.panel(host, box,
+                        pluginContext.getString(R.string.key_carto_dialog)))
                 .setPositiveButton(pluginContext.getString(R.string.save),
                         new DialogInterface.OnClickListener() {
                             @Override
@@ -154,8 +150,8 @@ public class MapDepotPreferenceFragment extends PluginPreferenceFragment {
                                 summarizeKey(pref, provider);
                             }
                         })
-                .setNegativeButton(pluginContext.getString(R.string.cancel), null)
-                .show();
+                .setNegativeButton(pluginContext.getString(R.string.cancel), null);
+        KeyBox.show(b, box);
     }
 
     private void summarizeKey(Preference pref, String provider) {

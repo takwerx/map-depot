@@ -68,6 +68,35 @@ public final class BaseMapInstaller {
 
     private static final String PREF_KEY_PREFIX = "mapdepot.key.";
 
+    /**
+     * The key out of whatever the operator pasted. CARTO's email gives the key
+     * on a line of its own ("Your API key: ...") and again inside a tile
+     * address ("...png?key=..."), and either is what gets copied. So what
+     * follows the last {@code key=} or {@code key:} is taken, up to the end of
+     * that word; any other text is only trimmed, so a key typed with a stray
+     * space is still refused rather than saved in half. The result still has
+     * to pass {@link #isKeyShape}.
+     */
+    static String pastedKey(String text) {
+        if (text == null)
+            return "";
+        String t = text.trim();
+        final String lower = t.toLowerCase(java.util.Locale.US);
+        final int q = Math.max(lower.lastIndexOf("key="), lower.lastIndexOf("key:"));
+        if (q < 0)
+            return t;
+        t = t.substring(q + 4).trim();
+        final int end = indexOfAny(t, "&# \t\r\n");
+        return end >= 0 ? t.substring(0, end) : t;
+    }
+
+    private static int indexOfAny(String s, String chars) {
+        for (int i = 0; i < s.length(); i++)
+            if (chars.indexOf(s.charAt(i)) >= 0)
+                return i;
+        return -1;
+    }
+
     /** Whether a trimmed, non-empty string may be stored and written as a key. */
     static boolean isKeyShape(String key) {
         return key != null && KEY_SHAPE.matcher(key).matches();
@@ -95,7 +124,7 @@ public final class BaseMapInstaller {
         final SharedPreferences p = prefs();
         if (p == null)
             return false;
-        final String k = key == null ? "" : key.trim();
+        final String k = pastedKey(key);
         if (k.isEmpty()) {
             p.edit().remove(PREF_KEY_PREFIX + provider).apply();
             return true;

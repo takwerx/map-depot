@@ -150,8 +150,11 @@ your own; CARTO's **Voyager**, **Positron** and **Dark Matter** are the ones
 in the list. To find them, tap the category button and pick **Street**.
 Their rows say *needs your API key*. Tap **Add** and the plugin
 asks for the key, with a **Get a key** button that opens the provider's page
-(CARTO's is free for ordinary use). The key is kept on the device and written
-into the map source file ATAK reads; the row then says *key set*. To change or
+(CARTO's is free for ordinary use). Paste the key into the box at the top;
+the whole line from CARTO's email, or the tile address it gives, also works.
+The key is kept on the device and written into the map source file ATAK
+reads. While a CARTO map is shown, the bottom of the map carries the CARTO and
+OpenStreetMap credit, as CARTO's terms ask. To change or
 clear it later, go to **Settings › Tool Preferences › Map Depot**. After a
 change, the affected rows go back to **Add** so you can re-add them with the
 new key.

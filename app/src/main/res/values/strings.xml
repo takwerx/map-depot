@@ -53,9 +53,10 @@
     <string name="key_set">key set</string>
     <string name="key_not_set">not set</string>
     <string name="key_row_missing">needs your API key</string>
+    <string name="key_hint">Paste your %1$s key here</string>
     <string name="key_bad_shape">That does not look like an API key.</string>
     <string name="key_needed_title">%1$s needs your API key</string>
-    <string name="key_needed_message">%1$s tiles are served with a watermark unless the request carries a key of your own. Paste yours below; it is kept on this device and written into the map source file ATAK reads.</string>
+    <string name="key_needed_message">%1$s tiles are served with a watermark unless the request carries a key of your own. Paste yours in the box above; it is kept on this device and written into the map source file ATAK reads.</string>
     <string name="get_key">Get a key</string>
     <string name="forests_need_57">These need ATAK 5.7 or newer. This version cannot display them.</string>
     <string name="forests_need_57_brief">needs ATAK 5.7 or newer</string>

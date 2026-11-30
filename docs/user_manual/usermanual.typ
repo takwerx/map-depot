@@ -155,8 +155,12 @@ opens the provider's page; CARTO's is free for ordinary use.
 #toolbox.side-by-side(columns: (7fr, 5fr))[
   #image("66.png", width: 100%)
 ][
-  The key stays on the device and is written into the map source file ATAK
-  reads. The row then says *key set*.
+  Paste the key into the box at the top. The whole line from CARTO's email, or
+  the tile address it gives, also works: the key is taken out of it. The key
+  stays on the device and is written into the map source file ATAK reads.
+
+  While a CARTO map is shown, the bottom of the map carries the CARTO and
+  OpenStreetMap credit, as CARTO's terms ask.
 ]
 ]
 

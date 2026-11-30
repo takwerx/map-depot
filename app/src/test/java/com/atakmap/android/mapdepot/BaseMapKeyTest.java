@@ -30,6 +30,29 @@ public class BaseMapKeyTest {
         assertTrue(BaseMapInstaller.isKeyShape(repeat('k', 256)));
     }
 
+    /** What CARTO's email offers to copy: the key line and the tile address. */
+    @Test
+    public void aKeyIsTakenFromWhatTheEmailOffers() {
+        final String k = "cb1_test_1_0123456789abcdef01234567";
+        assertEquals(k, BaseMapInstaller.pastedKey(k));
+        assertEquals(k, BaseMapInstaller.pastedKey("  " + k + "\n"));
+        assertEquals(k, BaseMapInstaller.pastedKey("Your API key: " + k));
+        assertEquals(k, BaseMapInstaller.pastedKey(
+                "https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=" + k));
+        assertEquals(k, BaseMapInstaller.pastedKey(
+                "https://a.basemaps.cartocdn.com/x.png?key=" + k + "&v=2"));
+        assertEquals(k, BaseMapInstaller.pastedKey(
+                "- Your API key: " + k + " - Raster (PNG) tile URL"));
+    }
+
+    /** A stray space is refused, not half the key saved. */
+    @Test
+    public void aKeyWithASpaceInsideIsNotCut() {
+        assertFalse(BaseMapInstaller.isKeyShape(
+                BaseMapInstaller.pastedKey("abcd1234 efgh5678")));
+        assertEquals("", BaseMapInstaller.pastedKey(null));
+    }
+
     @Test
     public void tooShortOrTooLongIsRefused() {
         assertFalse(BaseMapInstaller.isKeyShape("abcdefg"));

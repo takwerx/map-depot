@@ -79,6 +79,9 @@ public class MapDepot implements IPlugin {
 
     private static final String TAG = "MapDepot";
 
+    /** CARTO's credit line on the map while a CARTO base map is shown. */
+    private CartoAttribution cartoCredit;
+
     /** Identifies this plugin's entry in ATAK's Tool Preferences list. */
     private static final String PREFS_KEY = "mapdepot_preferences";
 
@@ -443,6 +446,8 @@ public class MapDepot implements IPlugin {
                 com.atakmap.android.maps.MapView.getMapView();
         if (mv != null)
             mv.addOnMapMovedListener(mapMoved);
+        cartoCredit = new CartoAttribution();
+        cartoCredit.start(mv);
 
         // Left until ATAK has finished coming up: this runs while plugins are
         // still loading, and a dialog thrown at a window that is not ready yet
@@ -667,6 +672,10 @@ public class MapDepot implements IPlugin {
     @Override
     public void onStop() {
         unregisterPreferences();
+        if (cartoCredit != null) {
+            cartoCredit.stop();
+            cartoCredit = null;
+        }
         try {
             com.atakmap.android.ipc.AtakBroadcast.getInstance()
                     .unregisterSystemReceiver(showReceiver);
@@ -2144,15 +2153,12 @@ public class MapDepot implements IPlugin {
      */
     private void askForKey(final Depot.BaseMap map) {
         final String who = map.provider.isEmpty() ? map.keyProvider : map.provider;
-        final EditText box = new EditText(hostContext());
-        box.setSingleLine(true);
-        box.setInputType(android.text.InputType.TYPE_CLASS_TEXT
-                | android.text.InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
-                | android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        final EditText box = KeyBox.make(hostContext(),
+                pluginContext.getString(R.string.key_hint, who), null);
         final AlertDialog.Builder b = new AlertDialog.Builder(hostContext())
                 .setTitle(pluginContext.getString(R.string.key_needed_title, who))
-                .setMessage(pluginContext.getString(R.string.key_needed_message, who))
-                .setView(box)
+                .setView(KeyBox.panel(hostContext(), box,
+                        pluginContext.getString(R.string.key_needed_message, who)))
                 .setPositiveButton(pluginContext.getString(R.string.add),
                         new DialogInterface.OnClickListener() {
                             @Override
@@ -2176,7 +2182,7 @@ public class MapDepot implements IPlugin {
                             openUrl(map.keyUrl);
                         }
                     });
-        b.show();
+        KeyBox.show(b, box);
     }
 
     /** Hands an https address to the device browser; a toast if there is none. */
