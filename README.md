@@ -5,6 +5,7 @@ ATAK Plugin — Map Depot
 - **ATAK-CIV 5.6:** https://github.com/takwerx/map-depot/releases/download/v1.17/ATAK-Plugin-MapDepot-1.17--5.6.0-civ-release.apk
 - **ATAK-CIV 5.7:** https://github.com/takwerx/map-depot/releases/download/v1.17/ATAK-Plugin-MapDepot-1.17--5.7.0-civ-release.apk
 - **ATAK-CIV 5.8:** https://github.com/takwerx/map-depot/releases/download/v1.17/ATAK-Plugin-MapDepot-1.17--5.8.0-civ-release.apk
+- **ATAK-CIV 5.9:** https://github.com/takwerx/map-depot/releases/download/v1.17/ATAK-Plugin-MapDepot-1.17--5.9.0-civ-release.apk
 
 All releases: https://github.com/takwerx/map-depot/releases
 
