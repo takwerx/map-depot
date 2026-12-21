@@ -28,4 +28,57 @@
 
     </PreferenceCategory>
 
+    <!--
+        Settings an MDM can push, declared so the MDM reads the right type
+        for each. ATAK builds a managed setting from the screen's declaration,
+        and a key the screen does not name is read as a String, which breaks a
+        boolean. None of these is for a person: each row is hidden (a zero
+        height layout), cannot be selected, and is not persistent, so tapping
+        or saving the screen never writes it. Do not turn one into an
+        EditTextPreference or a ListPreference to "show" it: their dialog is
+        built on the plugin context and ATAK dies with BadTokenException (see
+        the note at the top, and PreferencesScreenTest). The values are read
+        straight from ATAK's preferences by DepotClient, NifcClient,
+        UaswfcClient and Provisioner. docs/MANAGED_CONFIG.md lists them.
+    -->
+    <Preference
+        android:key="mapdepot.baseUrl"
+        android:title="@string/managed_base_url_title"
+        android:defaultValue="https://mapdepot.takwerx.org"
+        android:layout="@layout/pref_hidden"
+        android:selectable="false"
+        android:persistent="false" />
+
+    <Preference
+        android:key="mapdepot.nifcRoot"
+        android:title="@string/managed_nifc_root_title"
+        android:defaultValue="https://ftp.wildfire.gov/public/incident_specific_maps/"
+        android:layout="@layout/pref_hidden"
+        android:selectable="false"
+        android:persistent="false" />
+
+    <Preference
+        android:key="mapdepot.uaswfcRoot"
+        android:title="@string/managed_uaswfc_root_title"
+        android:defaultValue="https://uaswfc.org/ftp/"
+        android:layout="@layout/pref_hidden"
+        android:selectable="false"
+        android:persistent="false" />
+
+    <Preference
+        android:key="mapdepot.provision"
+        android:title="@string/managed_provision_title"
+        android:defaultValue=""
+        android:layout="@layout/pref_hidden"
+        android:selectable="false"
+        android:persistent="false" />
+
+    <CheckBoxPreference
+        android:key="mapdepot.provisionAnyNetwork"
+        android:title="@string/managed_provision_any_network_title"
+        android:defaultValue="false"
+        android:layout="@layout/pref_hidden"
+        android:selectable="false"
+        android:persistent="false" />
+
 </PreferenceScreen>

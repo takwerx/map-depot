@@ -49,6 +49,12 @@
     <!-- API keys for base maps whose tile server wants the operator's own -->
     <string name="keys_heading">Base Map API Keys</string>
     <string name="key_carto_title">CARTO basemaps key</string>
+    <!-- Managed settings (MDM). Hidden rows; the titles are what an MDM lists. -->
+    <string name="managed_base_url_title">Depot address (mapdepot.baseUrl)</string>
+    <string name="managed_nifc_root_title">NIFC incident maps address (mapdepot.nifcRoot)</string>
+    <string name="managed_uaswfc_root_title">UAS WFC address (mapdepot.uaswfcRoot)</string>
+    <string name="managed_provision_title">Content to install at start (mapdepot.provision)</string>
+    <string name="managed_provision_any_network_title">Install content on any network, not only Wi-Fi (mapdepot.provisionAnyNetwork)</string>
     <string name="key_carto_dialog">Voyager, Positron and Dark Matter need your own CARTO key; without one the tiles are watermarked. A key is free at carto.com/basemaps/apikey. It is written into the map source file ATAK reads, and CARTO maps already added are re-added with the new key on the next Add.</string>
     <string name="key_set">key set</string>
     <string name="key_not_set">not set</string>
