@@ -77,6 +77,16 @@ public final class Depot {
     private static final Pattern SOURCE_ID =
             Pattern.compile("[a-z0-9][a-z0-9-]{0,127}");
 
+    /** True when {@code s} could be a region id. For {@link Provision}. */
+    static boolean validRegionId(String s) {
+        return s != null && REGION_ID.matcher(s).matches();
+    }
+
+    /** True when {@code s} could be a base map id. For {@link Provision}. */
+    static boolean validSourceId(String s) {
+        return s != null && SOURCE_ID.matcher(s).matches();
+    }
+
     /** A downloadable region — a US state or a Canadian province. */
     public static final class Region {
         public final String id;

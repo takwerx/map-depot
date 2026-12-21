@@ -12,6 +12,9 @@ All releases: https://github.com/takwerx/map-depot/releases
 **User guide with screenshots: [docs/USER_GUIDE.md](docs/USER_GUIDE.md)**
 (https://github.com/takwerx/map-depot/blob/main/docs/USER_GUIDE.md)
 
+**Managed phones (MDM): [docs/MANAGED_CONFIG.md](docs/MANAGED_CONFIG.md)**
+Settings an MDM can push, and a list of terrain and base maps that Map Depot installs by itself.
+
 
 _________________________________________________________________
 PURPOSE AND CAPABILITIES

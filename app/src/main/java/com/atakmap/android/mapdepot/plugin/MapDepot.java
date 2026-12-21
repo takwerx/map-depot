@@ -112,6 +112,7 @@ public class MapDepot implements IPlugin {
     private DepotClient client;
     private RegionInstaller installer;
     private BaseMapInstaller baseMaps;
+    private com.atakmap.android.mapdepot.Provisioner provisioner;
     private PackageInstaller packages;
 
     /** Everything the catalog offers. */
@@ -436,6 +437,8 @@ public class MapDepot implements IPlugin {
         client.adopt(oldCacheDir());
         installer = new RegionInstaller();
         baseMaps = new BaseMapInstaller();
+        provisioner = new com.atakmap.android.mapdepot.Provisioner(client,
+                installer, baseMaps);
         packages = new PackageInstaller();
         uiService.addToolbarItem(toolbarItem);
         com.atakmap.android.ipc.AtakBroadcast.getInstance().registerSystemReceiver(
@@ -459,6 +462,10 @@ public class MapDepot implements IPlugin {
                         if (packages != null)
                             offerToParkVectorPackages();
                         drawOutlinesFromSavedCatalog();
+                        // An MDM-set content list: fetch what is missing, with
+                        // nobody at the screen. Does nothing when it is empty.
+                        if (provisioner != null)
+                            provisioner.start();
                     }
                 }, PARK_OFFER_DELAY_MS);
     }
@@ -671,6 +678,10 @@ public class MapDepot implements IPlugin {
 
     @Override
     public void onStop() {
+        if (provisioner != null) {
+            provisioner.stop();
+            provisioner = null;
+        }
         unregisterPreferences();
         if (cartoCredit != null) {
             cartoCredit.stop();
