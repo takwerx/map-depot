@@ -1,0 +1,56 @@
+{
+  "_comment": "Draft entries for the depot's basemaps.sources array. The XML files beside this go to basemaps/v1/. bytes and sha256 are for the templates as drafted; the depot's ingest should recompute them on publish. No new plugin fields are used -- these are plain kind=wms sources that Map Depot 1.12+ already installs.",
+  "sources": [
+    {
+      "id": "noaa-noaa-marine-paper",
+      "name": "NOAA - Marine Chart (Paper)",
+      "provider": "NOAA",
+      "category": "Nautical",
+      "group": "",
+      "description": "NOAA nautical charts in traditional paper-chart symbology -- soundings, contours, aids to navigation and light characteristics. US waters, including the Great Lakes and territories.",
+      "host": "gis.charttools.noaa.gov",
+      "kind": "wms",
+      "layers": 1,
+      "minZoom": "0",
+      "maxZoom": "20",
+      "rights": "open",
+      "file": "basemaps/v1/noaa-noaa-marine-paper.xml",
+      "bytes": 715,
+      "sha256": "b4a6b5af2da582e9b88b163e511dafec318628097c9f0d612d1a10e4e0c9061d"
+    },
+    {
+      "id": "noaa-noaa-marine-enc",
+      "name": "NOAA - Marine Chart (ENC)",
+      "provider": "NOAA",
+      "category": "Nautical",
+      "group": "",
+      "description": "NOAA electronic navigational charts rendered in ECDIS (IHO S-52) symbology, the styling used on shipboard displays. US waters, including the Great Lakes and territories.",
+      "host": "gis.charttools.noaa.gov",
+      "kind": "wms",
+      "layers": 1,
+      "minZoom": "0",
+      "maxZoom": "20",
+      "rights": "open",
+      "file": "basemaps/v1/noaa-noaa-marine-enc.xml",
+      "bytes": 706,
+      "sha256": "5b116d24ab53f47a2b17475a093220f6f8bde9a88af823f42e3439319926d741"
+    },
+    {
+      "id": "grg-noaa-aids-to-navigation",
+      "name": "NOAA - Aids to Navigation",
+      "provider": "NOAA",
+      "category": "Overlay",
+      "group": "Nautical",
+      "description": "Buoys, beacons, lights and fog signals from NOAA's ENC data, with light characteristics -- transparent overlay for use over imagery or a topo base.",
+      "host": "gis.charttools.noaa.gov",
+      "kind": "wms",
+      "layers": 1,
+      "minZoom": "0",
+      "maxZoom": "20",
+      "rights": "open",
+      "file": "basemaps/v1/grg-noaa-aids-to-navigation.xml",
+      "bytes": 700,
+      "sha256": "9c9f6dc172e1b909f64e5bbbe91d74ceed2b8a0be47aa39e9153c1351a3b784a"
+    }
+  ]
+}
